@@ -170,10 +170,7 @@ export const searchBusinesses = createServerFn({ method: "POST" })
     }
 
     // SerpApi google_maps engine returns up to 20 local_results per page.
-    // Pagination via `start` (0, 20, 40, ...). Radius via `ll` needs lat,lng,zoom;
-    // as a simple approximation, we bias zoom by radius miles.
-    // 5mi≈z13, 10mi≈z12, 25mi≈z11, 50mi≈z10.
-    const zoomByRadius: Record<number, number> = { 5: 13, 10: 12, 25: 11, 50: 10 };
+    // Pagination via `start` (0, 20, 40, ...). Radius is not applied yet (needs `ll`).
     const params = new URLSearchParams({
       engine: "google_maps",
       type: "search",

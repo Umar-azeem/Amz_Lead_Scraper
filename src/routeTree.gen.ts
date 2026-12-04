@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AllLeadsRouteImport } from './routes/all-leads'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FindLeadsRouteImport } from './routes/find-leads'
+import { Route as FollowUpsRouteImport } from './routes/follow-ups'
+import { Route as HotLeadsRouteImport } from './routes/hot-leads'
+import { Route as LegacyScannerRouteImport } from './routes/legacy-scanner'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SavedLeadsRouteImport } from './routes/saved-leads'
+import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AllLeadsRoute = AllLeadsRouteImport.update({
+  id: '/all-leads',
+  path: '/all-leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindLeadsRoute = FindLeadsRouteImport.update({
+  id: '/find-leads',
+  path: '/find-leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FollowUpsRoute = FollowUpsRouteImport.update({
+  id: '/follow-ups',
+  path: '/follow-ups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HotLeadsRoute = HotLeadsRouteImport.update({
+  id: '/hot-leads',
+  path: '/hot-leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegacyScannerRoute = LegacyScannerRouteImport.update({
+  id: '/legacy-scanner',
+  path: '/legacy-scanner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedLeadsRoute = SavedLeadsRouteImport.update({
+  id: '/saved-leads',
+  path: '/saved-leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/all-leads': typeof AllLeadsRoute
+  '/dashboard': typeof DashboardRoute
+  '/find-leads': typeof FindLeadsRoute
+  '/follow-ups': typeof FollowUpsRoute
+  '/hot-leads': typeof HotLeadsRoute
+  '/legacy-scanner': typeof LegacyScannerRoute
+  '/reports': typeof ReportsRoute
+  '/saved-leads': typeof SavedLeadsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/all-leads': typeof AllLeadsRoute
+  '/dashboard': typeof DashboardRoute
+  '/find-leads': typeof FindLeadsRoute
+  '/follow-ups': typeof FollowUpsRoute
+  '/hot-leads': typeof HotLeadsRoute
+  '/legacy-scanner': typeof LegacyScannerRoute
+  '/reports': typeof ReportsRoute
+  '/saved-leads': typeof SavedLeadsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/all-leads': typeof AllLeadsRoute
+  '/dashboard': typeof DashboardRoute
+  '/find-leads': typeof FindLeadsRoute
+  '/follow-ups': typeof FollowUpsRoute
+  '/hot-leads': typeof HotLeadsRoute
+  '/legacy-scanner': typeof LegacyScannerRoute
+  '/reports': typeof ReportsRoute
+  '/saved-leads': typeof SavedLeadsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/all-leads'
+    | '/dashboard'
+    | '/find-leads'
+    | '/follow-ups'
+    | '/hot-leads'
+    | '/legacy-scanner'
+    | '/reports'
+    | '/saved-leads'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/all-leads'
+    | '/dashboard'
+    | '/find-leads'
+    | '/follow-ups'
+    | '/hot-leads'
+    | '/legacy-scanner'
+    | '/reports'
+    | '/saved-leads'
+    | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/all-leads'
+    | '/dashboard'
+    | '/find-leads'
+    | '/follow-ups'
+    | '/hot-leads'
+    | '/legacy-scanner'
+    | '/reports'
+    | '/saved-leads'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AllLeadsRoute: typeof AllLeadsRoute
+  DashboardRoute: typeof DashboardRoute
+  FindLeadsRoute: typeof FindLeadsRoute
+  FollowUpsRoute: typeof FollowUpsRoute
+  HotLeadsRoute: typeof HotLeadsRoute
+  LegacyScannerRoute: typeof LegacyScannerRoute
+  ReportsRoute: typeof ReportsRoute
+  SavedLeadsRoute: typeof SavedLeadsRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/all-leads': {
+      id: '/all-leads'
+      path: '/all-leads'
+      fullPath: '/all-leads'
+      preLoaderRoute: typeof AllLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-leads': {
+      id: '/find-leads'
+      path: '/find-leads'
+      fullPath: '/find-leads'
+      preLoaderRoute: typeof FindLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/follow-ups': {
+      id: '/follow-ups'
+      path: '/follow-ups'
+      fullPath: '/follow-ups'
+      preLoaderRoute: typeof FollowUpsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hot-leads': {
+      id: '/hot-leads'
+      path: '/hot-leads'
+      fullPath: '/hot-leads'
+      preLoaderRoute: typeof HotLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legacy-scanner': {
+      id: '/legacy-scanner'
+      path: '/legacy-scanner'
+      fullPath: '/legacy-scanner'
+      preLoaderRoute: typeof LegacyScannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved-leads': {
+      id: '/saved-leads'
+      path: '/saved-leads'
+      fullPath: '/saved-leads'
+      preLoaderRoute: typeof SavedLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AllLeadsRoute: AllLeadsRoute,
+  DashboardRoute: DashboardRoute,
+  FindLeadsRoute: FindLeadsRoute,
+  FollowUpsRoute: FollowUpsRoute,
+  HotLeadsRoute: HotLeadsRoute,
+  LegacyScannerRoute: LegacyScannerRoute,
+  ReportsRoute: ReportsRoute,
+  SavedLeadsRoute: SavedLeadsRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
