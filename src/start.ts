@@ -7,7 +7,7 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
     return await next();
   } catch (error) {
     if (error != null && typeof error === "object" && "statusCode" in error) {
-      throw error;
+      throw error; 
     }
     console.error(error);
     return new Response(renderErrorPage(), {
